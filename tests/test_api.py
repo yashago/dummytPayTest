@@ -23,7 +23,6 @@ def test_successfull_transfer() -> None:
 @pytest.mark.regression
 def test_insufficient_funds() -> None:
     wallet_sum = get_wallet_summary()[0]
-    pass
-    # print(wallet_sum)
-    # with pytest.raises(RuntimeError, match="INSUFFICIENT_FUNDS"):
-    #     transaction = send_funds('mirka.g@gmail.com', wallet_sum.get("total_minor") + 1, wallet_sum.get("preferred_currency"))
+    print(wallet_sum)
+    with pytest.raises(RuntimeError, match="INSUFFICIENT_FUNDS"):
+        send_funds('mirka.g@gmail.com', wallet_sum.get("total_minor") + 1, wallet_sum.get("preferred_currency"))

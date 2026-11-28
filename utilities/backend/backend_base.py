@@ -15,8 +15,9 @@ EMAIL = os.environ["BACKEND_EMAIL"]
 PASSWORD = os.environ["BACKEND_PASSWORD"]
 
 def sign_in(email, password):
+    print('Sign in called')
     r = requests.post(
-        f"{URL}/auth/v1/token?grant_type=password",
+        url=f"{URL}/auth/v1/token?grant_type=password",
         headers={"apikey": ANON_KEY},
         json={"email": email, "password": password},
     )
