@@ -5,6 +5,8 @@ from pages.DashboardPage import DashboardPage
 
 @pytest.mark.smoke
 def test_balance(dashboard) -> None:
+    a = 5
+    print(f'amount: {a}')
     dashboardPage = DashboardPage(dashboard.page)
 
     total = dashboardPage.get_total_balance()
